@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Soft, kawaii-inspired website template called Peechu." />
+  <title>Peechu 🌸</title>
+  <style>
+    /* --- Base Styles --- */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff0f5;
+      color: #444;
+      scroll-behavior: smooth;
+    }
+
+    h1,h2,h3 { margin: 0.5rem 0; }
+    p { margin: 0.5rem 0 1rem; }
+
+    /* --- Navigation --- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav h1 { color: #ec4899; font-size: 1.5rem; }
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #444;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: #ec4899; }
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #ec4899;
+    }
+
+    /* --- Sections --- */
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero h2 { font-size: 2rem; color: #ec4899; margin-bottom: 0.5rem; }
+    .hero .tagline { font-size: 1.1rem; color: #f472b6; margin-bottom: 1rem; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);} }
+
+    .btn {
+      display: inline-block;
+      background: #ec4899;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: background 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn:hover { background: #db2777; }
+
+    /* --- About / Features / Testimonials / Gallery --- */
+    .about, .contact, .features, .testimonials { background: #fff; }
+    .about p, .features p { max-width: 700px; margin: 0 auto; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    .card.show { opacity: 1; transform: translateY(0); }
+    .gallery .card img { width: 100%; border-radius: 1rem; display: block; }
+
+    /* --- Form --- */
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    input, textarea {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+    }
+    textarea { resize: none; height: 120px; }
+
+    .success-message { display: none; color: #16a34a; margin-top: 1rem; font-weight: bold; }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #fbcfe8;
+      color: #444;
+    }
+    .social-links { margin-top: 0.5rem; display: flex; justify-content: center; gap: 1rem; }
+    .social-links a { font-size: 1.5rem; text-decoration: none; transition: transform 0.3s; }
+    .social-links a:hover { transform: scale(1.2); }
+
+    /* --- Mobile Styles --- */
+    @media (max-width: 768px) {
+      nav h1 { font-size: 1.2rem; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background: #fff;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+      section { padding: 3rem 1rem; }
+      .hero h2 { font-size: 1.6rem; }
+      .btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- --- Navigation --- -->
+  <nav>
+    <h1>🌸 Peechu</h1>
+    <div class="menu-toggle" aria-label="Toggle navigation">☰</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#newsletter">Newsletter</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- --- Hero Section --- -->
+  <section id="home" class="hero">
+    <h2>Welcome to Peechu! ✨</h2>
+    <p class="tagline">Making the web soft, cute, and full of smiles 🌸</p>
+    <p>A soft, kawaii-inspired website template that is easy to use and super adorable.</p>
+    <a href="#about" class="btn">Get Started 💖</a>
+  </section>
+
+  <!-- --- About --- -->
+  <section id="about" class="about">
+    <h3>About Us 💕</h3>
+    <p>We believe websites should be fun, friendly, and easy to handle. Our designs are made with love 💖 and crafted to bring a smile. 🌈</p>
+  </section>
+
+  <!-- --- Features --- -->
+  <section id="features" class="features">
+    <h3>Why Peechu? 🌈</h3>
+    <div class="grid">
+      <div class="card">💖 Friendly & Fun Design</div>
+      <div class="card">✨ Smooth Animations</div>
+      <div class="card">🌸 Responsive for All Devices</div>
+      <div class="card">🎨 Soft Color Palette</div>
+    </div>
+  </section>
+
+  <!-- --- Gallery --- -->
+  <section id="gallery" class="gallery">
+    <h3>Gallery 🌟</h3>
+    <div class="grid">
+      <div class="card"><img src="https://via.placeholder.com/200x200?text=Cute+1" alt="Cute item"></div>
+      <div class="card"><img src="https://via.placeholder.com/200x200?text=Cute+2" alt="Cute item 2"></div>
+      <div class="card"><img src="https://via.placeholder.com/200x200?text=Cute+3" alt="Cute item 3"></div>
+      <div class="card"><img src="https://via.placeholder.com/200x200?text=Cute+4" alt="Cute item 4"></div>
+      <div class="card"><img src="https://via.placeholder.com/200x200?text=Cute+5" alt="Cute item 5"></div>
+      <div class="card"><img src="https://via.placeholder.com/200x200?text=Cute+6" alt="Cute item 6"></div>
+    </div>
+  </section>
+
+  <!-- --- Testimonials --- -->
+  <section id="testimonials" class="testimonials">
+    <h3>What People Say 💕</h3>
+    <div class="grid">
+      <div class="card">"Peechu has the cutest and preetiest template ever! 🥰"</div>
+      <div class="card">"I love the soft pastel colors 🌸"</div>
+      <div class="card">"Super easy to customize and use ✨"</div>
+    </div>
+  </section>
+
+  <!-- --- Newsletter --- -->
+  <section id="newsletter" class="newsletter">
+    <h3>Stay in the Loop ✨</h3>
+    <p>Subscribe to our kawaii newsletter for the latest updates 💌</p>
+    <form id="newsletterForm">
+      <input type="email" placeholder="Your Email" required />
+      <button type="submit" class="btn">Subscribe 🌸</button>
+      <p class="success-message" id="newsletterSuccess">Thank you for subscribing! 💖</p>
+    </form>
+  </section>
+
+  <!-- --- Contact --- -->
+  <section id="contact" class="contact">
+    <h3>Contact Us 📩</h3>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message 📧</button>
+      <p class="success-message" id="successMsg">Thank you! Your message has been sent 💌</p>
+    </form>
+  </section>
+
+  <!-- --- Footer --- -->
+  <footer>
+    <p>© 2025 Peechu 🌸 Made with love 💖</p>
+    <div class="social-links">
+      <a href="#" aria-label="Instagram">📸</a>
+      <a href="#" aria-label="Twitter">🐦</a>
+      <a href="#" aria-label="Email">✉️</a>
+    </div>
+  </footer>
+
+  <!-- --- Scripts --- -->
+  <script>
+    // Animate cards on scroll using IntersectionObserver
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(card => observer.observe(card));
+
+    // Contact form submission
+    const contactForm = document.getElementById('contactForm');
+    const successMsg = document.getElementById('successMsg');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successMsg.style.display = 'block';
+      contactForm.reset();
+    });
+
+    // Newsletter form submission
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterSuccess = document.getElementById('newsletterSuccess');
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      newsletterSuccess.style.display = 'block';
+      newsletterForm.reset();
+    });
+
+    // Mobile nav toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+  </script>
+</body>
+</html>
+
+
